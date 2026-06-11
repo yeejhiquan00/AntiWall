@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced System Settings | AntiWall</title>
+    <link href="https://www.familyyee.com/assets/Image/FAMILY YEE Official Logo.png" rel="icon">
+    <link href="https://www.familyyee.com/assets/Image/FAMILY YEE Official Logo.png" rel="apple-touch-icon">
+
+    <!-- Social Media Preview -->
+    <meta property="og:title" content="Advanced System Settings | AntiWall">
+    <meta property="og:description" content="Protect your online privacy and bypass restrictions with AntiWall. Browse the internet securely, anonymously, and without limits.">
+    <meta name="description" content="Protect your online privacy and bypass restrictions with AntiWall. Browse the internet securely, anonymously, and without limits.">
+    <meta property="og:image" content="https://www.familyyee.com/assets/Image/FAMILY YEE Media Preview.png">
+    <meta property="og:url" content="https://portal.familyyee.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FAMILY YEE" />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500&family=Fira+Code&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --card-border: rgba(30, 58, 138, 0.5);
+            --neon-blue: #00e5ff;
+            --alert-red: #ff2a55;
+            --neon-purple: #b026ff;
+            --text-main: #e2e8f0;
+            --text-muted: #8a9bb2;
+        }
+
+        body { background: var(--bg-dark); color: var(--text-main); font-family: 'Inter', sans-serif; margin: 0; padding: 40px; padding-top: 25px;}
+        ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 4px; }
+
+        .back-btn {
+            color: var(--neon-blue); text-decoration: none; margin-bottom: 30px; display: inline-block;
+            font-family: 'Rajdhani', sans-serif; font-size: 1.1em; letter-spacing: 1px;
+            padding: 8px 15px; border: 1px solid var(--card-border); border-radius: 6px; background: rgba(0, 229, 255, 0.05); transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--neon-blue); color: black; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
+
+        h1 { font-family: 'Rajdhani', sans-serif; font-size: 2.2em; margin-bottom: 30px; text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+
+        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; animation: fadeIn 0.8s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 30px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .card h2 { color: var(--neon-blue); margin-top: 0; font-family: 'Rajdhani', sans-serif; font-size: 1.4em; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; margin-bottom: 25px; letter-spacing: 1px; }
+
+        .section-title { color: var(--neon-purple); font-size: 0.85em; margin: 25px 0 15px 0; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; color: var(--text-muted); font-size: 0.75em; margin-bottom: 8px; text-transform: uppercase; font-weight: 600; }
+        
+        input[type="text"], input[type="password"] {
+            width: 100%; background: rgba(0,0,0,0.3); border: 1px solid #1e3a8a; color: white; padding: 12px 15px; border-radius: 8px; box-sizing: border-box; font-family: 'Fira Code', monospace; font-size: 0.9em; transition: 0.3s;
+        }
+        input:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); background: rgba(0,0,0,0.5); }
+
+        .save-btn {
+            background: linear-gradient(90deg, #007bff, var(--neon-blue)); color: #000; border: none; width: 100%; padding: 14px; border-radius: 8px; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.1em; cursor: pointer; margin-top: 20px; transition: 0.3s; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .save-btn:hover { box-shadow: 0 0 20px rgba(0, 229, 255, 0.5); transform: translateY(-2px); color: white; }
+
+        .danger-btn { background: transparent; color: var(--alert-red); border: 1px solid var(--alert-red); width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: 'Rajdhani'; font-size: 1.1em; letter-spacing: 1px;}
+        .danger-btn:hover { background: var(--alert-red); color: white; box-shadow: 0 0 15px rgba(255,42,85,0.4); }
+
+        .blacklist-container { height: 400px; overflow-y: auto; margin-top: 15px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(0,0,0,0.2);}
+        table { width: 100%; border-collapse: collapse; }
+        th { color: var(--text-muted); text-align: left; font-size: 0.75em; padding: 15px; border-bottom: 1px solid var(--card-border); background: rgba(30,58,138,0.2); position: sticky; top: 0;}
+        td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.85em; }
+
+        .unban-btn { background: rgba(255,42,85,0.1); color: var(--alert-red); border: 1px solid var(--alert-red); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.75em; transition: 0.3s; }
+        .unban-btn:hover { background: var(--alert-red); color: white; box-shadow: 0 0 10px rgba(255,42,85,0.5); }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-top: 0px;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            font-size: 2em;
+            background: linear-gradient(90deg, #fff, var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+        }
+
+        .system-status {
+            color: var(--neon-blue);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            padding: 8px 16px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 20px;
+            box-shadow: 0 0 10px var(--neon-blue-glow);
+        }
+
+        .nav-btns a {
+            background: rgba(30, 58, 138, 0.3);
+            color: var(--text-main);
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85em;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .nav-btns a:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-blue-glow);
+        }
+
+        .nav-btns a.export-btn {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border-color: #10b981;
+        }
+
+        .nav-btns a.export-btn:hover {
+            background: #10b981;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="header" >
+        <div>
+            <!-- <h1>AntiWall <span style="color:var(--text-muted); font-size: 0.4em; font-family: 'Inter';">V1.2 [UA Profile]</span></h1> -->
+            <a href="/">
+                <img src="https://www.familyyee.com/assets/Image/ANTIWALL Logo.png" style="width: 250px;">
+            </a>
+        </div>
+        
+        <div class="nav-btns" style="display: flex; gap: 12px; align-items: center;">
+            <a href="/">HOME</a>
+            <a href="/history">DETECT HISTORY</a>
+            <a href="/settings">SETTINGS</a>
+            <!-- <a href="/api/export_csv" class="export-btn">EXPORT CSV</a> -->
+            <a href="/logout">LOGOUT</a>
+        </div>
+    </div>
+
+
+    <!-- <a href="/" class="back-btn">RETURN TO CORE DASHBOARD</a> -->
+    <h1>SYSTEM ARCHITECTURE SETTINGS</h1>
+
+    <div class="container">
+        <!-- JS 控制的逻辑、ID 和 onclick 均未做修改 -->
+        <div class="card">
+            <h2 style="color: var(--alert-red); border-bottom-color: rgba(255,42,85,0.3);">Admin Authentication</h2>
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="old_pwd" placeholder="Enter current password">
+            </div>
+            <div class="form-group" style="display: flex; gap: 15px;">
+                <div style="flex: 1;"><label>New Password</label><input type="password" id="new_pwd" placeholder="New password"></div>
+                <div style="flex: 1;"><label>Confirm Password</label><input type="password" id="confirm_pwd" placeholder="Confirm new password"></div>
+            </div>
+            <button class="danger-btn" onclick="updateAdminPassword()">CHANGE PASSWORD</button>
+            <div id="pwd-status" style="text-align: center; margin-top: 15px; font-size: 0.85em; display: none; font-weight:bold;"></div>
+        </div>
+
+        <div class="card">
+            <h2>Protected Resource (Upstream)</h2>
+            <div class="form-group">
+                <label>Backend Target Server (IP:Port)</label>
+                <input type="text" id="backend_target" placeholder="127.0.0.1:5051">
+                <p style="color: var(--text-muted); font-size: 0.75em; margin-top: 8px;">WAF will forward clean traffic to this destination.</p>
+                <button class="save-btn" onclick="saveSettings()">SAVE CORE CONFIG</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Defense & Notification</h2>
+            <div class="section-title">Domain Asset Protection</div>
+            <div class="form-group"><label>Authorized Domains</label><input type="text" id="allowed_domains" placeholder="localhost, 127.0.0.1, yourbank.com"></div>
+
+            <div class="section-title">Threat Intelligence Channels</div>
+            <div class="form-group"><label>Discord Webhook URL</label><input type="text" id="discord_url" placeholder="https://discord.com/api/webhooks/..."></div>
+            <div class="form-group"><label>MS Teams Workflow URL</label><input type="text" id="teams_url" placeholder="https://prod-xx.logic.azure.com..."></div>
+
+            <div class="section-title">Failover Email System (Gmail)</div>
+            <div class="form-group"><label>Sender Gmail Account</label><input type="text" id="gmail_sender" placeholder="security-bot@gmail.com"></div>
+            <div class="form-group"><label>Gmail App Password (16-chars)</label><input type="password" id="gmail_pwd" placeholder="•••• •••• •••• ••••"></div>
+
+            <div class="section-title">Google Chat</div>
+            <div class="form-group"><label>Google Chat Webhook URL</label><input type="text" id="google_chat_url" placeholder="https://chat.googleapis.com/v1/spaces/..."></div>
+            <button class="save-btn" onclick="saveSettings()">Apply & Synchronize</button>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column;">
+            <h2>Active IP Quarantine (Blacklist)</h2>
+            <p style="color: var(--text-muted); font-size: 0.8em; margin-bottom: 10px;">The following IPs are permanently restricted. Use <b>UNBAN</b> to restore access.</p>
+            <div class="blacklist-container">
+                <table>
+                    <thead><tr><th>IDENTIFIED IP</th><th>VIOLATION REASON</th><th>ACTION</th></tr></thead>
+                    <tbody id="blacklist-body"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card" style="grid-column: 1 / -1;">
+            <h2>Enterprise Mail (Microsoft Graph API)</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group"><label>Azure Tenant ID</label><input type="text" id="ms_tenant_id"></div>
+                <div class="form-group"><label>Application Client ID</label><input type="text" id="ms_client_id"></div>
+                <div class="form-group"><label>Client Secret Value</label><input type="password" id="ms_client_secret"></div>
+                <div class="form-group"><label>Sender Outlook Email</label><input type="text" id="ms_sender_email"></div>
+                <div class="form-group"><label>Admin Receiver Email</label><input type="text" id="receiver_email"></div>
+            </div>
+            <button class="save-btn" style="width: auto; padding: 14px 40px;" onclick="saveSettings()">Apply Microsoft Config</button>
+        </div>
+    </div>
+
+    <div class="text-center mt-4" style="margin-top: 30px; text-align: center;">
+        <p style="color: white; font-size: 11px; font-family: 'Inter', -apple-system, sans-serif;">
+            Copyright &copy; 2018-<span id="year"></span> FAMILY YEE. All Right Reserved.<br>
+            <!-- <a href="https://www.familyyee.com/privacy-policy" style="color: white; text-decoration: none;">Privacy Policy</a>&nbsp;&nbsp|&nbsp;&nbsp<a href="https://www.familyyee.com/term-of-service" style="color: white; text-decoration: none;">Terms of Service</a>&nbsp;&nbsp|&nbsp;&nbsp -->
+            <a href="https://www.familyyee.com/feedback" style="color: white; text-decoration: none;">Feedback</a>&nbsp;&nbsp|&nbsp;&nbsp<a href="https://www.familyyee.com/" style="color: white; text-decoration: none;">FAMILY YEE Official Page</a>
+            <br><br>
+                <span >Disclaimer: This project is development & under from YEE JHI QUAN.</span>    
+        </p>
+            
+    </div>
+
+    <script src="https://www.familyyee.com/assets/Javascript/Main.js"></script>
+    <script>
+        // JS逻辑完全未修改
+        function updateAdminPassword() {
+            const oldPwd = document.getElementById('old_pwd').value;
+            const newPwd = document.getElementById('new_pwd').value;
+            const confirmPwd = document.getElementById('confirm_pwd').value;
+            const statusDiv = document.getElementById('pwd-status');
+
+            if (!oldPwd || !newPwd) {
+                statusDiv.style.display = 'block'; statusDiv.style.color = '#ff2a55'; statusDiv.innerText = '⚠️ Please fill all password fields!'; return;
+            }
+            if (newPwd !== confirmPwd) {
+                statusDiv.style.display = 'block'; statusDiv.style.color = '#ff2a55'; statusDiv.innerText = '⚠️ New passwords do not match!'; return;
+            }
+
+            fetch('/api/change_password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ old_password: oldPwd, new_password: newPwd }) })
+                .then(res => res.json())
+                .then(data => {
+                    statusDiv.style.display = 'block';
+                    if (data.status === 'success') {
+                        statusDiv.style.color = '#00e5ff'; statusDiv.innerText = '✓ ' + data.message;
+                        document.getElementById('old_pwd').value = ''; document.getElementById('new_pwd').value = ''; document.getElementById('confirm_pwd').value = '';
+                    } else { statusDiv.style.color = '#ff2a55'; statusDiv.innerText = '⚠️ ' + data.message; }
+                    setTimeout(() => statusDiv.style.display = 'none', 3000);
+                });
+        }
+
+        function loadSettings() {
+            fetch('/api/settings').then(res => res.json()).then(data => {
+                document.getElementById('allowed_domains').value = data.allowed_domains || 'localhost, 127.0.0.1';
+                document.getElementById('discord_url').value = data.discord_url || '';
+                document.getElementById('teams_url').value = data.teams_url || '';
+                document.getElementById('gmail_sender').value = data.gmail_sender || '';
+                document.getElementById('gmail_pwd').value = data.gmail_pwd || '';
+                document.getElementById('receiver_email').value = data.receiver_email || '';
+                document.getElementById('backend_target').value = data.backend_target || '127.0.0.1:5051';
+                document.getElementById('ms_tenant_id').value = data.ms_tenant_id || '';
+                document.getElementById('ms_client_id').value = data.ms_client_id || '';
+                document.getElementById('ms_client_secret').value = data.ms_client_secret || '';
+                document.getElementById('ms_sender_email').value = data.ms_sender_email || '';
+                document.getElementById('google_chat_url').value = data.google_chat_url || '';
+            });
+        }
+
+        function loadBlacklist() {
+            fetch('/api/blacklist').then(res => res.json()).then(data => {
+                const tbody = document.getElementById('blacklist-body'); tbody.innerHTML = '';
+                if (data.length === 0) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#8a9bb2; padding:40px;">No blocked IPs found.</td></tr>'; return; }
+                data.forEach(item => {
+                    tbody.innerHTML += `<tr><td style="color: var(--alert-red); font-family: 'Fira Code';"><b>${item.ip}</b></td><td style="color: var(--text-muted);">${item.reason}</td><td><button class="unban-btn" onclick="unbanIP('${item.ip}')">UNBAN</button></td></tr>`;
+                });
+            });
+        }
+
+        function saveSettings() {
+            const data = {
+                allowed_domains: document.getElementById('allowed_domains').value,
+                discord_url: document.getElementById('discord_url').value, teams_url: document.getElementById('teams_url').value,
+                gmail_sender: document.getElementById('gmail_sender').value, gmail_pwd: document.getElementById('gmail_pwd').value,
+                receiver_email: document.getElementById('receiver_email').value, backend_target: document.getElementById('backend_target').value,
+                ms_tenant_id: document.getElementById('ms_tenant_id').value, ms_client_id: document.getElementById('ms_client_id').value,
+                ms_client_secret: document.getElementById('ms_client_secret').value, ms_sender_email: document.getElementById('ms_sender_email').value,
+                google_chat_url: document.getElementById('google_chat_url').value,
+            };
+            fetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+                .then(res => res.json())
+                .then(result => { if (result.status === 'success') { alert('Settings have been changed! Please refresh the page to continue monitoring.'); } });
+        }
+
+        function unbanIP(ip) {
+            if (confirm(`Security confirmation: Restore network access for ${ip}?`)) {
+                fetch('/api/unban', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ip: ip }) }).then(res => res.json()).then(() => { loadBlacklist(); });
+            }
+        }
+        loadSettings(); loadBlacklist();
+    </script>
+</body>
+</html>

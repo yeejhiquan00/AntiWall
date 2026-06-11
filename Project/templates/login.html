@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Portal | AntiWall</title>
+    <link href="https://www.familyyee.com/assets/Image/FAMILY YEE Official Logo.png" rel="icon">
+    <link href="https://www.familyyee.com/assets/Image/FAMILY YEE Official Logo.png" rel="apple-touch-icon">
+
+    <!-- Social Media Preview -->
+    <meta property="og:title" content="Login Portal | AntiWall">
+    <meta property="og:description" content="Protect your online privacy and bypass restrictions with AntiWall. Browse the internet securely, anonymously, and without limits.">
+    <meta name="description" content="Protect your online privacy and bypass restrictions with AntiWall. Browse the internet securely, anonymously, and without limits.">
+    <meta property="og:image" content="https://www.familyyee.com/assets/Image/FAMILY YEE Media Preview.png">
+    <meta property="og:url" content="https://portal.familyyee.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FAMILY YEE" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050b14;
+            --neon-blue: #00e5ff;
+            --neon-blue-glow: rgba(0, 229, 255, 0.4);
+            --danger-red: #ff2a55;
+            --glass-bg: rgba(12, 20, 39, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body { 
+            background: radial-gradient(circle at center, #0a1128 0%, var(--bg-deep) 100%);
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; overflow: hidden;
+        }
+
+        /* 背景动态网格效果 */
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(var(--glass-border) 1px, transparent 1px), linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+            background-size: 40px 40px; opacity: 0.3; z-index: -1;
+            transform: perspective(500px) rotateX(60deg);
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+        }
+
+        .login-box { 
+            background: var(--glass-bg); padding: 30px 60px; 
+            border-radius: 60px; border: 1px solid var(--glass-border); 
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 229, 255, 0.05); 
+            width: 380px; text-align: center; backdrop-filter: blur(12px);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .login-box h1 { 
+            color: var(--neon-blue); margin-bottom: 5px; 
+            font-family: 'Rajdhani', sans-serif; letter-spacing: 3px; 
+            font-size: 2.2em; text-shadow: 0 0 15px var(--neon-blue-glow);
+        }
+
+        .login-box p { color: #8a9bb2; font-size: 0.85em; margin-bottom: 0px; letter-spacing: 1px; font-weight: 600; }
+
+        input[type="password"] { 
+            width: 100%; box-sizing: border-box; padding: 15px; margin-bottom: 25px; 
+            background: rgba(0, 0, 0, 0.4); border: 1px solid #1a2942; 
+            color: var(--neon-blue); text-align: center; font-size: 1.2em; 
+            letter-spacing: 8px; border-radius: 8px; transition: all 0.3s ease; 
+        }
+
+        input[type="password"]:focus { 
+            outline: none; border-color: var(--neon-blue); 
+            box-shadow: 0 0 20px var(--neon-blue-glow); transform: scale(1.02);
+        }
+
+        .login-btn { 
+            width: 100%; padding: 14px; 
+            background: linear-gradient(90deg, #007bff, var(--neon-blue)); 
+            border: none; color: #000; font-family: 'Rajdhani', sans-serif; font-weight: 700; 
+            font-size: 1.2em; cursor: pointer; border-radius: 8px; 
+            transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 2px; 
+        }
+
+        .login-btn:hover { 
+            box-shadow: 0 0 25px var(--neon-blue-glow); transform: translateY(-2px); 
+            color: white;
+        }
+
+        .error { 
+            background: rgba(255, 42, 85, 0.1); border: 1px solid var(--danger-red);
+            color: var(--danger-red); padding: 10px; border-radius: 6px;
+            font-size: 0.85em; margin-bottom: 20px; font-weight: bold; 
+            box-shadow: 0 0 10px rgba(255, 42, 85, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <img src="https://www.familyyee.com/assets/Image/ANTIWALL Logo.png" width="300px" style="margin-top: 20px;">
+        <h2>AntiWall SOC Portal</h1>
+        <!-- <p>RESTRICTED ACCESS ZONE</p> -->
+        
+        {% if error %}
+            <div class="error">⚠️ {{ error }}</div>
+        {% endif %}
+        
+        <form method="POST">
+            <input type="password" name="password" placeholder="••••••••" required autocomplete="off">
+            <button type="submit" class="login-btn">Authenticate</button>
+        </form>
+        <div style="margin-top: 30px; text-align: center; margin-bottom: 0px; ">
+            <h6 style="color: white; font-size: 11px; font-family: 'Inter', -apple-system, sans-serif;">
+                Copyright &copy; 2018-<span id="year"></span> FAMILY YEE. All Right Reserved.<br>
+                <!-- <a href="https://www.familyyee.com/privacy-policy" style="color: white; text-decoration: none;">Privacy Policy</a>&nbsp;&nbsp|&nbsp;&nbsp<a href="https://www.familyyee.com/term-of-service" style="color: white; text-decoration: none;">Terms of Service</a>&nbsp;&nbsp|&nbsp;&nbsp -->
+                <a href="https://www.familyyee.com/index#Feedback" style="color: white; text-decoration: none;">Feedback</a>&nbsp;&nbsp|&nbsp;&nbsp<a href="https://www.familyyee.com/" style="color: white; text-decoration: none;">FAMILY YEE Official Page</a>
+                <br><br>
+                <span>Disclaimer: This project is development & under from YEE JHI QUAN.</span>
+            </h6>
+        </div>
+    </div>
+</body>
+<script src="https://www.familyyee.com/assets/Javascript/Main.js"></script>
+</html>
